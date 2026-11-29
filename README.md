@@ -1,8 +1,8 @@
-# L7zip
+# Lzip
 
 A client-side web app that encrypts and decrypts **AES-256 ZIP** files (the standard WinZip AE-2 format). It runs entirely in the browser and can be added to the iPhone home screen. The server only hosts static files; it never receives your files or your password.
 
-Files made with L7zip open without this site in:
+Files made with Lzip open without this site in:
 - **Mac:** built in: double-click the file and enter the password (Archive Utility, macOS 11 Big Sur or later). Keka, BetterZip, The Unarchiver and `7zz x file.zip` also work.
 - **Windows:** 7-Zip, WinZip, WinRAR
 - **iPhone/iPad:** this site, or apps like Zip Opener or iZip
@@ -10,7 +10,7 @@ Files made with L7zip open without this site in:
 
 **Hide file names** (on by default): standard AES ZIPs encrypt file contents but not file names. With this option, your files go into a plain inner `archive.zip`, which is then encrypted, so the names are hidden too. In other tools you enter the password, get `archive.zip`, and open that.
 
-**Open an unencrypted ZIP inside** (decrypt, on by default): if the decrypted result is a single ZIP with nothing password-protected in it, such as the hide-names wrapper, L7zip shows the files inside it. It opens only that one extra level and never tries the password on it, so an encrypted ZIP inside is given to you as it is. Turn it off to always get just the outer layer.
+**Open an unencrypted ZIP inside** (decrypt, on by default): if the decrypted result is a single ZIP with nothing password-protected in it, such as the hide-names wrapper, Lzip shows the files inside it. It opens only that one extra level and never tries the password on it, so an encrypted ZIP inside is given to you as it is. Turn it off to always get just the outer layer.
 
 To make one from the Mac command line (equivalent, without hidden names):
 ```bash
@@ -21,11 +21,11 @@ To make one from the Mac command line (equivalent, without hidden names):
 
 ```bash
 # 1. Build and push (replace <acr> with your Azure Container Registry name)
-az acr build -r <acr> -t l7zip:1 .
+az acr build -r <acr> -t lzip:1 .
 
 # 2. Create the web app on a Linux App Service plan
 az webapp create -g <resource-group> -p <plan-name> -n <app-name> \
-  --deployment-container-image-name <acr>.azurecr.io/l7zip:1
+  --deployment-container-image-name <acr>.azurecr.io/lzip:1
 az webapp config appsettings set -g <resource-group> -n <app-name> --settings WEBSITES_PORT=80
 az webapp update -g <resource-group> -n <app-name> --https-only true
 ```
@@ -57,7 +57,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and push 
 
 Run them locally against a running container:
 ```
-docker build -t l7zip . && docker run -d --rm -p 8080:80 l7zip
+docker build -t lzip . && docker run -d --rm -p 8080:80 lzip
 bash tests/check-server.sh
 npm install --no-save --no-package-lock playwright && npx playwright install chromium
 node tests/e2e.cjs

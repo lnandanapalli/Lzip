@@ -1,4 +1,4 @@
-/* L7zip — client-side AES-256 ZIP (WinZip AE-2 format) encrypt / decrypt.
+/* Lzip — client-side AES-256 ZIP (WinZip AE-2 format) encrypt / decrypt.
  * Nothing is uploaded. Files and passwords stay in this browser tab.
  * Output opens in 7-Zip, WinZip, Keka, The Unarchiver, `7zz x file.zip`, etc. */
 "use strict";
