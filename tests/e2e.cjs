@@ -1,4 +1,4 @@
-// End-to-end browser test of the L7zip page served by the Docker image.
+// End-to-end browser test of the Lzip page served by the Docker image.
 // Usage: BASE=http://localhost:8080 OUT=tests/out node tests/e2e.cjs
 // Encrypted ZIPs it produces are written to $OUT so CI can open them with 7-Zip.
 // If $OUT/interop.zip exists (AES-256 ZIP made by 7-Zip, password "interop-pw"), it is decrypted too.
@@ -14,7 +14,7 @@ const PW = "correct horse battery staple";
 fs.mkdirSync(OUT, { recursive: true });
 
 const FILES = [
-  { name: "hello.txt", mimeType: "text/plain", buffer: Buffer.from("Hello, L7zip!\n") },
+  { name: "hello.txt", mimeType: "text/plain", buffer: Buffer.from("Hello, Lzip!\n") },
   { name: "data.bin", mimeType: "application/octet-stream", buffer: Buffer.from(Array.from({ length: 70000 }, (_, i) => (i * 31) % 251)) },
 ];
 
@@ -119,7 +119,7 @@ const tests = {
     assert.equal(all.name, "hidden-decrypted.zip");
     const entries = await readZip(all.buf);
     assert.deepEqual(entries.map((e) => [e.name, e.encrypted, e.size]).sort(),
-      [["data.bin", false, 70000], ["hello.txt", false, 14]]);
+      [["data.bin", false, 70000], ["hello.txt", false, FILES[0].buffer.length]]);
   },
 
   async "encrypt with visible names, no compression, single-file download"() {
@@ -131,7 +131,7 @@ const tests = {
     const row = page.locator("#dec-out .row", { hasText: "hello.txt" });
     const one = await clickDownload(row.locator("button"));
     assert.equal(one.name, "hello.txt");
-    assert.equal(one.buf.toString(), "Hello, L7zip!\n");
+    assert.equal(one.buf.toString(), "Hello, Lzip!\n");
   },
 
   async "wrong password is reported"() {

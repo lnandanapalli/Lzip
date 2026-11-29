@@ -2,7 +2,7 @@
  * - Online: always fetch the latest file from the server (revalidated with ETag, so it's cheap)
  *   and refresh the offline copy. Deploys show up on the next load with no version bumps.
  * - Offline (or server unreachable within a few seconds): serve the saved copy. */
-const CACHE = "l7zip";
+const CACHE = "lzip";
 const ASSETS = [
   "./", "index.html", "styles.css", "app.js", "vendor/zip.min.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
@@ -16,7 +16,7 @@ self.addEventListener("install", (e) => {
 });
 
 self.addEventListener("activate", (e) => {
-  // Remove caches from older versions of this app (e.g. "lockbox-v1", "l7zip-v1").
+  // Remove caches from older versions of this app (e.g. "lockbox-v1", "l7zip").
   e.waitUntil(caches.keys()
     .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));

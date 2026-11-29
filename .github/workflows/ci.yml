@@ -32,16 +32,16 @@ jobs:
         run: for f in site/app.js site/sw.js tests/e2e.cjs; do node --check "$f"; done
 
       - name: Build image
-        run: docker build -t l7zip:ci .
+        run: docker build -t lzip:ci .
 
       - name: nginx config test
-        run: docker run --rm l7zip:ci nginx -t
+        run: docker run --rm lzip:ci nginx -t
 
       - name: Start container
         run: |
-          docker run -d --name l7zip -p 8080:80 l7zip:ci
+          docker run -d --name lzip -p 8080:80 lzip:ci
           for i in $(seq 1 30); do curl -fsS -o /dev/null "$BASE/" && exit 0; sleep 1; done
-          docker logs l7zip; exit 1
+          docker logs lzip; exit 1
 
       - name: Server checks (status, content types, security headers)
         run: bash tests/check-server.sh
@@ -55,7 +55,7 @@ jobs:
       - name: Make an AES-256 ZIP with 7-Zip for the browser to open
         run: |
           mkdir -p "$OUT/src"
-          printf 'Hello, L7zip!\n' > "$OUT/src/hello.txt"
+          printf 'Hello, Lzip!\n' > "$OUT/src/hello.txt"
           python3 -c "import sys; open(sys.argv[1],'wb').write(bytes((i*31)%251 for i in range(70000)))" "$OUT/src/data.bin"
           (cd "$OUT/src" && 7z a -tzip -mem=AES256 -pinterop-pw ../interop.zip hello.txt data.bin)
 
@@ -77,4 +77,4 @@ jobs:
 
       - name: Container logs
         if: failure()
-        run: docker logs l7zip || true
+        run: docker logs lzip || true
