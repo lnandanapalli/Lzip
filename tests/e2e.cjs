@@ -119,7 +119,7 @@ const tests = {
     assert.equal(all.name, "hidden-decrypted.zip");
     const entries = await readZip(all.buf);
     assert.deepEqual(entries.map((e) => [e.name, e.encrypted, e.size]).sort(),
-      [["data.bin", false, 70000], ["hello.txt", false, 14]]);
+      [["data.bin", false, 70000], ["hello.txt", false, FILES[0].buffer.length]]);
   },
 
   async "encrypt with visible names, no compression, single-file download"() {
