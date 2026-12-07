@@ -19,17 +19,13 @@ To make one from the Mac command line (equivalent, without hidden names):
 
 ## Deploy to Azure Web App (Linux, custom container)
 
-```bash
-# 1. Build and push (replace <acr> with your Azure Container Registry name)
-az acr build -r <acr> -t lzip:1 .
+Pushes to `main` run the CI checks on that commit, then publish the image to GitHub Container Registry as `ghcr.io/<owner>/<repo>:sha-<commit>` (and `latest`), then deploy it ([`.github/workflows/release.yml`](.github/workflows/release.yml)). The deploy signs in to Azure with OpenID Connect, so no passwords or publish profiles are stored in GitHub.
 
-# 2. Create the web app on a Linux App Service plan
-az webapp create -g <resource-group> -p <plan-name> -n <app-name> \
-  --deployment-container-image-name <acr>.azurecr.io/lzip:1
-az webapp config appsettings set -g <resource-group> -n <app-name> --settings WEBSITES_PORT=80
-az webapp update -g <resource-group> -n <app-name> --https-only true
-```
-(If the app can't pull from ACR, enable managed identity with AcrPull, or use `az webapp config container set` with registry credentials.) If you use Docker Hub or GHCR instead, just `docker build` and `docker push`, and point the web app at that image.
+One-time setup:
+
+1. **Web app.** A Linux web app running the published image, with `WEBSITES_PORT=80` and HTTPS only. The GHCR package must be public (or the app needs registry credentials).
+2. **Azure identity.** A user-assigned managed identity (or app registration) with a federated credential for GitHub Actions: issuer `https://token.actions.githubusercontent.com`, subject `repo:<owner>/<repo>:environment:production`, audience `api://AzureADTokenExchange`. Grant it **Website Contributor** on the web app only.
+3. **GitHub.** An environment named `production` (add yourself as a required reviewer so each deploy waits for approval), and repository variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `AZURE_WEBAPP_NAME`. Without them the workflow only publishes the image.
 
 ### Custom domain (optional)
 1. At your DNS provider, add:
