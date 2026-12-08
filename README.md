@@ -19,7 +19,7 @@ To make one from the Mac command line (equivalent, without hidden names):
 
 ## Deploy to Azure Web App (Linux, custom container)
 
-Pushes to `main` run the CI checks on that commit, then publish the image to GitHub Container Registry as `ghcr.io/<owner>/<repo>:sha-<commit>` (and `latest`), then deploy it ([`.github/workflows/release.yml`](.github/workflows/release.yml)). The deploy signs in to Azure with OpenID Connect, so no passwords or publish profiles are stored in GitHub.
+Pushes to `main` run the CI checks on that commit, then publish the image to GitHub Container Registry as `ghcr.io/<owner>/<repo>:sha-<commit>` (and `latest`), then deploy it once a reviewer approves the `production` environment ([`.github/workflows/release.yml`](.github/workflows/release.yml)). The deploy signs in to Azure with OpenID Connect, so no passwords or publish profiles are stored in GitHub.
 
 One-time setup:
 
